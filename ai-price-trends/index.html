@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SmartCompare AI — Multi-Store Product Price Comparison & Prediction Engine</title>
+  <meta name="description" content="Universal real-time cross-platform price comparison across Amazon, Flipkart, Croma, Reliance Digital. 30-day historical trend graphs and AI price forecasting.">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Top App Navigation -->
+  <header class="app-header">
+    <div class="container header-container">
+      <div class="brand-group">
+        <div class="brand-logo-badge">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="23 6 13.5 15.5 8.5 10.5 1 18"></polyline>
+            <polyline points="17 6 23 6 23 12"></polyline>
+          </svg>
+        </div>
+        <div>
+          <div class="brand-title">Smart<span>Compare</span> AI</div>
+          <div class="brand-tagline">Multi-Store Price Aggregator & Predictive Engine</div>
+        </div>
+      </div>
+
+      <div class="header-status-pill">
+        <span class="live-dot"></span>
+        <span>Active Stores: Amazon · Flipkart · Croma · Reliance Digital · Vijay Sales</span>
+      </div>
+
+      <div class="header-nav-actions">
+        <button class="btn-alert-nav btn-open-alert">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path><path d="M13.73 21a2 2 0 0 1-3.46 0"></path></svg>
+          <span>Set Price Alert</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container main-content">
+    <!-- Hero & Search Section -->
+    <section class="hero-search-section">
+      <div class="hero-badge-pill">
+        <span>⚡ Real-Time Price Dispersion & Predictive Analytics</span>
+      </div>
+      <h1 class="hero-heading">
+        Find the <span class="gradient-text">Absolute Lowest Price</span> Across All E-Commerce Stores
+      </h1>
+      <p class="hero-subtext">
+        Search any gadget or product to compare live prices across top retail platforms, view multi-month historical trend charts, and get AI predictions on whether prices will drop or rise.
+      </p>
+
+      <!-- Search Box with Live Autocomplete -->
+      <div class="search-wrapper">
+        <div class="search-bar-inner">
+          <span class="search-prefix-icon">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+          </span>
+          <input type="text" id="search-input" class="search-input-field" placeholder="Search product name (e.g. iPhone 16 128GB, Samsung S25 Ultra, Sony XM5, MacBook Air M3)..." autocomplete="off">
+          <button id="search-btn" class="btn-search-trigger">
+            <span>Compare Prices</span>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+          </button>
+        </div>
+
+        <!-- Autocomplete Suggestions Popover -->
+        <div id="search-suggestions" class="suggestions-popover"></div>
+      </div>
+
+      <!-- Quick Search Chips -->
+      <div class="quick-chips-row">
+        <span class="quick-chips-label">Popular Searches:</span>
+        <button class="quick-tag" data-query="Apple iPhone 16 (128 GB)">iPhone 16</button>
+        <button class="quick-tag" data-query="Samsung Galaxy S25 Ultra">Galaxy S25 Ultra</button>
+        <button class="quick-tag" data-query="Sony WH-1000XM5">Sony WH-1000XM5</button>
+        <button class="quick-tag" data-query="Apple MacBook Air 13-inch (M3)">MacBook Air M3</button>
+        <button class="quick-tag" data-query="OnePlus 13 5G">OnePlus 13</button>
+        <button class="quick-tag" data-query="boAt Nirvana Ion ANC">boAt Nirvana Ion</button>
+      </div>
+    </section>
+
+    <!-- Main Comparison Dashboard -->
+    <div id="main-comparison-view" class="comparison-dashboard">
+      
+      <!-- Top Product Summary Card -->
+      <section class="product-banner-card">
+        <div class="product-banner-grid">
+          <div class="product-img-box">
+            <img id="product-image" src="" alt="Product Image">
+          </div>
+
+          <div class="product-meta-box">
+            <div class="product-category-row">
+              <span id="product-brand" class="brand-pill">Apple</span>
+              <span id="product-category" class="category-pill">Smartphones</span>
+              <div class="rating-badge">
+                <span>★</span>
+                <span id="product-rating">4.7</span>
+                <small id="product-reviews-count">(14,820 reviews)</small>
+              </div>
+            </div>
+
+            <h2 id="product-title" class="product-main-title">Apple iPhone 16 (128 GB)</h2>
+
+            <div class="specs-preview-list" id="specs-container">
+              <!-- Rendered via JS -->
+            </div>
+          </div>
+
+          <div class="product-best-deal-box">
+            <span class="deal-box-tag">🏆 CURRENT BEST PRICE</span>
+            <div class="deal-big-price" id="product-best-price">₹72,999</div>
+            <div class="deal-mrp-row">
+              <span>MRP: <del id="product-mrp">₹79,900</del></span>
+            </div>
+            <div id="product-savings" class="deal-savings-banner">
+              You save <strong>₹6,901</strong> across competing stores!
+            </div>
+            <div id="product-best-store" class="deal-store-sub">Lowest price on Flipkart</div>
+            
+            <button class="btn-set-alert btn-open-alert">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path><path d="M13.73 21a2 2 0 0 1-3.46 0"></path></svg>
+              <span>Track & Notify Price Drop</span>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section: Cross-Platform Price Comparison Table -->
+      <section class="section-card">
+        <div class="section-card-head">
+          <div class="head-left">
+            <div class="section-icon">🏷️</div>
+            <div>
+              <h3 class="section-title">Live Cross-Platform Price Comparison</h3>
+              <p class="section-desc">Prices verified in real-time across India's top authorized digital storefronts</p>
+            </div>
+          </div>
+          <div class="head-badge">5 Stores Aggregated</div>
+        </div>
+
+        <div class="platforms-list-container" id="platforms-list">
+          <!-- Rendered via app.js -->
+        </div>
+      </section>
+
+      <!-- Two-Column Grid: Historical Trend Graph & AI Price Prediction -->
+      <div class="dashboard-analytics-grid">
+        
+        <!-- Left: Historical Trend Graph -->
+        <section class="section-card">
+          <div class="section-card-head">
+            <div class="head-left">
+              <div class="section-icon">📈</div>
+              <div>
+                <h3 class="section-title">Historical Price Movement & Trend Graph</h3>
+                <p class="section-desc">Multi-store price fluctuations tracked over time</p>
+              </div>
+            </div>
+
+            <div class="time-range-tabs">
+              <button class="time-range-tab active" data-range="30d">30 Days</button>
+              <button class="time-range-tab" data-range="60d">60 Days</button>
+              <button class="time-range-tab" data-range="90d">90 Days</button>
+            </div>
+          </div>
+
+          <!-- Trend Key Statistics -->
+          <div class="trend-kpi-row">
+            <div class="kpi-mini-box">
+              <span class="kpi-mini-label">All-Time Lowest</span>
+              <strong class="kpi-mini-val text-green" id="stat-lowest-price">₹71,999</strong>
+              <small id="stat-lowest-date" class="kpi-mini-date">28 Sep</small>
+            </div>
+
+            <div class="kpi-mini-box">
+              <span class="kpi-mini-label">All-Time Highest</span>
+              <strong class="kpi-mini-val text-red" id="stat-highest-price">₹79,900</strong>
+              <small id="stat-highest-date" class="kpi-mini-date">Launch MSRP</small>
+            </div>
+
+            <div class="kpi-mini-box">
+              <span class="kpi-mini-label">30-Day Average</span>
+              <strong class="kpi-mini-val text-blue" id="stat-avg-price">₹75,450</strong>
+              <small class="kpi-mini-date">Median retail baseline</small>
+            </div>
+
+            <div class="kpi-mini-box">
+              <span class="kpi-mini-label">Current Best</span>
+              <strong class="kpi-mini-val text-accent" id="stat-current-price">₹72,999</strong>
+              <small class="kpi-mini-date">Floor price</small>
+            </div>
+          </div>
+
+          <!-- Interactive Canvas Trend Graph -->
+          <div class="chart-canvas-wrap">
+            <canvas id="price-trend-canvas"></canvas>
+          </div>
+
+          <div class="chart-legend-row" id="chart-legend">
+            <!-- Rendered via JS -->
+          </div>
+        </section>
+
+        <!-- Right: AI Price Prediction Engine -->
+        <section class="section-card">
+          <div class="section-card-head">
+            <div class="head-left">
+              <div class="section-icon">🤖</div>
+              <div>
+                <h3 class="section-title">AI Price Prediction & Forecast</h3>
+                <p class="section-desc">Machine learning time-series analysis & purchase timing advisory</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Big Verdict Card -->
+          <div class="prediction-verdict-card">
+            <div class="verdict-header">
+              <span class="verdict-label">AI BUYING RECOMMENDATION</span>
+              <div id="prediction-verdict-badge" class="verdict-badge badge-buy">
+                Recommended: BUY NOW
+              </div>
+            </div>
+
+            <h4 id="prediction-title" class="verdict-headline">Recommended: BUY NOW</h4>
+            <p id="prediction-subtitle" class="verdict-explanation">
+              Current price is within 1.3% of the all-time historic low. Price likely to increase by ₹2,000 - ₹3,500 once festival discount allocation concludes.
+            </p>
+
+            <div class="confidence-meter-box">
+              <div class="confidence-label-row">
+                <span>Algorithm Confidence Score</span>
+                <strong id="prediction-confidence">94% Confidence</strong>
+              </div>
+              <div class="confidence-track">
+                <div id="prediction-confidence-bar" class="confidence-fill" style="width: 94%;"></div>
+              </div>
+            </div>
+
+            <div class="prediction-forecast-details">
+              <div class="forecast-item">
+                <span class="f-label">Projected 14-Day Lowest Price:</span>
+                <strong id="prediction-forecast-lowest" class="f-val text-green">₹72,499</strong>
+              </div>
+              <div class="forecast-item">
+                <span class="f-label">Expected Price Direction:</span>
+                <div id="prediction-trend-label" class="f-val">📉 Price Softening</div>
+              </div>
+              <div class="forecast-item">
+                <span class="f-label">Target Purchase Window:</span>
+                <div id="prediction-drop-date" class="f-val text-warning">Next 48 Hours before clearance</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Key Predictive Market Signals -->
+          <div class="signals-section">
+            <h5 class="signals-heading">Key Market Signals & Price Drivers</h5>
+            <div class="signals-list" id="prediction-signals-list">
+              <!-- Rendered via JS -->
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <!-- Section: Browse Other Popular Trending Products -->
+      <section class="section-card">
+        <div class="section-card-head">
+          <div class="head-left">
+            <div class="section-icon">🔥</div>
+            <div>
+              <h3 class="section-title">Trending Gadgets & Electronics Price Comparisons</h3>
+              <p class="section-desc">Click any product to view instantaneous cross-store price comparison</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="catalog-grid" id="catalog-grid">
+          <!-- Rendered via JS -->
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <!-- Price Drop Alert Modal -->
+  <div id="price-alert-modal" class="modal-backdrop">
+    <div class="modal-dialog">
+      <div class="modal-head">
+        <div class="modal-title-wrap">
+          <span class="modal-icon">🔔</span>
+          <h3>Create Price Drop Alert</h3>
+        </div>
+        <button id="close-alert-modal" class="modal-close-btn">&times;</button>
+      </div>
+      <form id="price-alert-form" class="modal-body">
+        <p class="modal-intro">
+          We will continuously monitor Amazon, Flipkart, Croma, and Reliance Digital. You'll receive an instant notification as soon as the price falls below your threshold.
+        </p>
+
+        <div class="form-group">
+          <label>Target Price (₹):</label>
+          <input type="number" id="alert-target-price" class="form-input" required>
+          <small class="form-hint">Set the price at which you are ready to buy.</small>
+        </div>
+
+        <div class="form-group">
+          <label>Notification Email Address:</label>
+          <input type="email" id="alert-email" class="form-input" placeholder="name@example.com" required>
+        </div>
+
+        <div class="form-group">
+          <label>WhatsApp Number (Optional):</label>
+          <input type="tel" id="alert-phone" class="form-input" placeholder="+91 98765 43210">
+        </div>
+
+        <button type="submit" class="btn-submit-alert">
+          Activate Automated Price Tracker
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- App Footer -->
+  <footer class="app-footer">
+    <div class="container footer-content">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <strong>SmartCompare AI</strong> · Universal Price Comparison & Predictive Intelligence
+        </div>
+        <div class="footer-stores-list">
+          Stores Verified: Amazon India · Flipkart · Croma · Reliance Digital · Vijay Sales · Tata CLiQ
+        </div>
+      </div>
+      <p class="footer-disclaimer">
+        Disclaimer: SmartCompare synchronizes pricing data and promotional card discounts directly from publicly indexed retailer endpoints. Prices and stock availability fluctuate dynamically based on regional seller inventory. All registered brand trademarks belong to their respective corporate entities.
+      </p>
+      <div class="footer-bottom">
+        <div>Engineered for Autonomous E-Commerce Intelligence</div>
+        <div>Continuous Price Polling Active</div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
